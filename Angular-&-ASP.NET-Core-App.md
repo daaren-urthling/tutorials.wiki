@@ -50,31 +50,23 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 ```
 ## Create a controller
+The .NET Core CLI scaffolded a sample controller for us, we will change its content for the purposes of our app.
 
-In the Controllers folder add a file named HelloController.cs with the following content:
+In the Controllers folder open the file named `ValuesController.cs` and change it in this way:
 ```c#
-using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-
-namespace MyApp.Controllers
-{
-    [Route("api/[controller]")]
-    [ApiController]
-    public class HelloController : ControllerBase
-    {
-        [HttpGet]
-        public IEnumerable<string> Get() 
-        {
-            return new string[] { "Hello", "World" };
-        }    
-    }
-}
+...
+  [HttpGet]
+  public IEnumerable<string> Get() 
+  {
+     return new string[] { "Hello", "World" };
+  }    
+...
 ```
 ## Create the Angular App
 
-Open a terminal/command prompt in VS Code, and scaffold a new Angular application
+From the terminal window in VS Code scaffold a new Angular application using the Angular CLI:
 ```
-ng new my-app --skip-install
+ng new hello-app --skip-install
 ```
 This will scaffold the Angular app without automatically installing the dependencies.
 
