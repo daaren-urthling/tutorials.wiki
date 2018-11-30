@@ -1,6 +1,6 @@
 This tutorial show how to build a web application using ASP.NET Core and Angular.
 
-Everything is done with Visual Studio Code and the command line, using the Angular and the .NET Core CLI.
+Everything is done with Visual Studio Code and from the command line, using the Angular and the .NET Core CLI.
 
 ## Prerequisites
 * Visual Studio Code
