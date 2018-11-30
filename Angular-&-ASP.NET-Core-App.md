@@ -90,13 +90,15 @@ imports: [
 ]
 ...
 ```
-When the Angular-CLI to builds the application, it will now output the assets to the `/wwwroot` directory — the same directory we configured ASP.NET Core to serve static files from. Open the `.angular-cli.json` file and set the out dir:
+When the Angular-CLI to builds the application, it output the assets to the `/dist` directory.
+
+We need to change it to the `/wwwroot` directory — the same directory we configured ASP.NET Core to serve static files from. Open the `.angular-cli.json` file and set the out dir:
 ```
 ...
       "outDir": "wwwroot",
 ...
 ```
-Call the our server’s API from the Angular app. Open the src/app/app.component.ts file and update it to:
+Now we will make our Angular front-end calling our server’s API: open the `src/app/app.component.ts` file and update it to:
 ```ts
 ...
 import { Component, OnInit } from '@angular/core';
@@ -106,18 +108,18 @@ export class AppComponent implements OnInit {
    constructor(private _httpService: Http) { }
    apiValues: string[] = [];
    ngOnInit() {
-      this._httpService.get('/api/hello').subscribe(values => {
+      this._httpService.get('/api/values').subscribe(values => {
          this.apiValues = values.json() as string[];
       });
    }
 }
 ...
 ```
-When Angular is running on the server, it will make a GET request to the ValuesController we created and return a string array.
+When the Angular will open, it will make a GET request to the `ValuesController` we adapted and return a string array.
 
-Next, open the src/app/app.component.html file and update it to:
+To show the result in the app page, open the `src/app/app.component.html` file and change its content to:
 ```html
-<h1>Application says what?</h1>
+<h1>Hello Application</h1>
 <ul>
    <li *ngFor="let value of apiValues">{{value}}</li>
 </ul>
