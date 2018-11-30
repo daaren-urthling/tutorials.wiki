@@ -6,7 +6,7 @@ Everything is done with Visual Studio Code and from the command line, using the 
 * Visual Studio Code
 * Node.js
 * .NET Core
-* Angular CLI
+* Angular
 * ["C# for Visual Studio Code"](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp) plugin (optional)
 
 ## Create the project
