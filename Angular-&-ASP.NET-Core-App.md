@@ -20,34 +20,26 @@ code HelloApp
 ```
 VS Code will prompt to install missing assets to build the application, answer "yes".
 
-## Static Files Support
-The first thing that we will do is adding static files support: this will permit the web app to serve the Angular front-end. 
+## SPA Support
+Our Angular front-end app is a so-called Single Page Application (SPA), and we need to configure our ASP.NET Core web app to properly serve it.
 
-The `StaticFiles` package enables us to configure our server to serve static files from a specific directory, `/wwwroot` by default.
-
-Open a terminal window in Visual Studio Code and run this command:
-```
-dotnet add package Microsoft.AspNetCore.StaticFiles --version 2.1.1
-```
-We need to tell ASP.NET Core to look for the Angular app when the requested URL is not those of an API.
-
-Open the Startup.cs file, and replace everything in the `Configure(…)` method with the following:
+Open the Startup.cs file, and add this line in the `ConfigureServices(...)` method:
 ```c#
-app.Use(async (context, next) => {
-   await next();
-   if  (
-          context.Response.StatusCode == 404 &&
-          !Path.HasExtension(context.Request.Path.Value) &&
-          !context.Request.Path.Value.StartsWith("/api/")
-       ) 
-   {
-      context.Request.Path = "/index.html";
-      await next();
-   }
+services.AddSpaStaticFiles( c =>
+{
+  c.RootPath = "wwwroot";
 });
+```
+Replace everything in the `Configure(...)` method with the following:
+```c#
 app.UseMvcWithDefaultRoute();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseSpaStaticFiles();
+app.UseSpa(spa => 
+{
+  spa.Options.SourcePath = "wwwroot";
+});
 ```
 ## Create a controller
 The .NET Core CLI scaffolded a sample controller for us, we will change its content for the purposes of our app.
