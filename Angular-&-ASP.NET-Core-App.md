@@ -2,30 +2,48 @@ This tutorial show how to build a web application using ASP.NET Core and Angular
 
 Everything is done with Visual Studio Code and the command line, using the Angular and the .NET Core CLI.
 
+## Prerequisites
+* Visual Studio Code
+* Node.js
+* .NET Core
+* Angular CLI
+* ["C# for Visual Studio Code"](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp) plugin (optional)
+
 ## Create the project
+Scaffold the ASP.NET Core project with the .NET CLI:
 ```
-dotnet new webapi -o MyApp
+dotnet new webapi -o HelloApp
 ```
 open the folder with VS Code:
 ```
-code MyApp
+code HelloApp
 ```
-add static files support. the StaticFiles package enables us to configure our server to serve static files from a specific directory, /wwwroot by default.
+VS Code will prompt to install missing assets to build the application, answer "yes".
+
+## Static Files Support
+The first thing that we will do is adding static files support: this will permit the web app to serve the Angular front-end. 
+
+The `StaticFiles` package enables us to configure our server to serve static files from a specific directory, `/wwwroot` by default.
+
+Open a terminal window in Visual Studio Code and run this command:
 ```
 dotnet add package Microsoft.AspNetCore.StaticFiles --version 2.1.1
 ```
-Open the Startup.cs file
+We need to tell ASP.NET Core to look for the Angular app when the requested URL is not those of an API.
 
-Replace everything in the Configure(…) method with the following:
+Open the Startup.cs file, and replace everything in the `Configure(…)` method with the following:
 ```c#
 app.Use(async (context, next) => {
    await next();
-   if (context.Response.StatusCode == 404 &&
-      !Path.HasExtension(context.Request.Path.Value) &&
-      !context.Request.Path.Value.StartsWith("/api/")) {
-         context.Request.Path = "/index.html";
-         await next();
-      }
+   if  (
+          context.Response.StatusCode == 404 &&
+          !Path.HasExtension(context.Request.Path.Value) &&
+          !context.Request.Path.Value.StartsWith("/api/")
+       ) 
+   {
+      context.Request.Path = "/index.html";
+      await next();
+   }
 });
 app.UseMvcWithDefaultRoute();
 app.UseDefaultFiles();
