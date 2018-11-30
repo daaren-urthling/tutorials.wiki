@@ -1,4 +1,6 @@
-This tutorial show how to build a ready-to-deploy web application with ASP.NET Core and Angular in Visual Studio Code, using the Angular-CLI.
+This tutorial show how to build a web application using ASP.NET Core and Angular.
+
+Everything is done with Visual Studio Code and the command line, using the Angular and the .NET Core CLI.
 
 ## Create the project
 ```
