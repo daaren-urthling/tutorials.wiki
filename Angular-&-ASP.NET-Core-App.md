@@ -163,6 +163,8 @@ app.UseSpa(spa =>
 To run and debug our application:
 * open a terminal window and launch `ng serve`
 * press `F5` to start the debugger on the ASP.NET Core part
-_Note: .NET Core supports hot reloading also, but this is not (yet) compatible with the debugger_   
+
+_Note: .NET Core supports hot reloading also, but this is not (yet) compatible with the debugger_  
+ 
 In case we need to change something in the front-end, we just change the files and save, Angular will recmpile and reload the app on-the-fly.  
 If we want to change something in the back-end, we stop the ASP.NET Core app, make the changes and press `F5` again. We can leave the Angular app running in the meantime.
