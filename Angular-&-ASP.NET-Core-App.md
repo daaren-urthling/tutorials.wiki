@@ -41,7 +41,7 @@ app.UseSpa(spa =>
   spa.Options.SourcePath = "wwwroot";
 });
 ```
-## Create a controller
+## Adapt the sample controller
 The .NET Core CLI scaffolded a sample controller for us, we will change its content for the purposes of our app.
 
 In the Controllers folder open the file named `ValuesController.cs` and change it in this way:
@@ -87,7 +87,7 @@ When the Angular-CLI to builds the application, it output the assets to the `/di
 We need to change it to the `/wwwroot` directory — the same directory we configured ASP.NET Core to serve static files from. Open the `.angular-cli.json` file and set the out dir:
 ```
 ...
-      "outDir": "wwwroot",
+"outDir": "wwwroot",
 ...
 ```
 Now we will make our Angular front-end calling our server’s API: open the `src/app/app.component.ts` file and update it to:
@@ -112,11 +112,9 @@ When the Angular will open, it will make a GET request to the `ValuesController`
 To show the result in the app page, open the `src/app/app.component.html` file and change its content to:
 ```html
 <h1>Hello Application</h1>
-<ul>
-   <li *ngFor="let value of apiValues">{{value}}</li>
-</ul>
+<p *ngFor="let value of apiValues">{{value}}</p>
 ```
-The `*ngFor` loop will iterate over each value of the apiValues array and output each one into a list item.
+The `*ngFor` loop will iterate over each value of the apiValues array and output each one into a `<p>` item.
 ## Build and Run the Web Application
 Finally we can build and run our application
 
