@@ -128,12 +128,9 @@ dotnet run
 ```
 Opne the browser and navigate to `http://localhost:5000` to see the result.
 ## Improving the development cycle
-If we now need to modify something in our app, we need to stop it, rebuild it (server part, client part or both) and run it again.   
-As both Angular and ASP.NET Core support hot reloading, we will add this feature.
-
-Furthermore, we would also be able to debug our applications, so we need to adjust what happens when we press `F5`.   
+We will need probably to debug our applications, so we are going to adjust what happens when we press `F5`.   
 Open the file `Properties\lauchSettings.json` and change it in this way:
-```json
+```
 ...
 "HelloApp": {
 ...
@@ -143,3 +140,29 @@ Open the file `Properties\lauchSettings.json` and change it in this way:
 }
 
 ```
+we are not interested in `https` by now, and we open the browser to the root of the app, which will be served with our Angular front-end.
+
+If we now need to modify something in our app, we need to stop it, rebuild it (server part, client part or both) and run it again.   
+A nice feature of Angular is the support for hot reloading, that let us change something in the HTML or typescript code and having it recompiled and reloaded on the fly.
+
+To do this, we need to launch the Angular app with `ng serve`; the Angular watcher is working by default on port `4200`, but we are serving it from another one, `5000`.   
+To make this work we need to create a proxy in our ASP.NET Core application.   
+In the `startup.cs` file, change the `Configure(...)` method in this way:
+```c#
+...
+app.UseSpa(spa => 
+{
+...
+  if (env.IsDevelopment())
+  {
+     spa.UseProxyToSpaDevelopmentServer("http://localhost:4200");
+  }
+});
+...
+```
+To run and debug our application:
+* open a terminal window and launch `ng serve`
+* press `F5` to start the debugger on the ASP.NET Core part
+_Note: .NET Core supports hot reloading also, but this is not (yet) compatible with the debugger_   
+In case we need to change something in the front-end, we just change the files and save, Angular will recmpile and reload the app on-the-fly.  
+If we want to change something in the back-end, we stop the ASP.NET Core app, make the changes and press `F5` again. We can leave the Angular app running in the meantime.
