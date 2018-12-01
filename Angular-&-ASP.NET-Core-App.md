@@ -127,3 +127,19 @@ Run the application
 dotnet run
 ```
 Opne the browser and navigate to `http://localhost:5000` to see the result.
+## Improving the development cycle
+If we now need to modify something in our app, we need to stop it, rebuild it (server part, client part or both) and run it again.   
+As both Angular and ASP.NET Core support hot reloading, we will add this feature.
+
+Furthermore, we would also be able to debug our applications, so we need to adjust what happens when we press `F5`.   
+Open the file `Properties\lauchSettings.json` and change it in this way:
+```json
+...
+"HelloApp": {
+...
+  "launchUrl": "/",
+  "applicationUrl": "http://localhost:5000",
+...
+}
+
+```
