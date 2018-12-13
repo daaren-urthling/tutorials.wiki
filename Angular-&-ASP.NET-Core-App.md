@@ -116,19 +116,8 @@ To show the result in the app page, open the `src/app/app.component.html` file a
 ```
 The `*ngFor` loop will iterate over each value of the apiValues array and output each one into a `<p>` item.
 ## Build and Run the Web Application
-Finally we can build and run our application
+We need to apply some final settings before running our application.
 
-Build the Angular application
-```
-ng build
-```
-Run the application
-```
-dotnet run
-```
-Opne the browser and navigate to `http://localhost:5000` to see the result.
-## Improving the development cycle
-We will need probably to debug our applications, so we are going to adjust what happens when we press `F5`.   
 Open the file `Properties\lauchSettings.json` and change it in this way:
 ```
 ...
@@ -142,7 +131,21 @@ Open the file `Properties\lauchSettings.json` and change it in this way:
 ```
 we are not interested in `https` by now, and we open the browser to the root of the app, which will be served with our Angular front-end.
 
-If we now need to modify something in our app, we need to stop it, rebuild it (server part, client part or both) and run it again.   
+Finally we can build and run our application
+
+Build the Angular application
+```
+ng build
+```
+Run the application
+```
+dotnet run
+```
+Opne the browser and navigate to `http://localhost:5000` to see the result.
+## Improving the development cycle
+We will need probably to debug our applications, so we are going to adjust what happens when we press `F5`.   
+
+If during debugging we need to modify something in our app, we need to stop it, rebuild it (server part, client part or both) and run it again.   
 A nice feature of Angular is the support for hot reloading, that let us change something in the HTML or typescript code and having it recompiled and reloaded on the fly.
 
 To do this, we need to launch the Angular app with `ng serve`; the Angular watcher is working by default on port `4200`, but we are serving it from another one, `5000`.   
