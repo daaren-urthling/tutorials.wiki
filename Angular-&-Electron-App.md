@@ -18,7 +18,7 @@ Edit the `package.json` file and change the following lines:
 ```node.js
 {
 ...
-  "main": "main.js"
+  "main": "main.js",
   "scripts": {
      "start": "electron ."
    }
@@ -28,4 +28,28 @@ Edit the `package.json` file and change the following lines:
 Install then the Electron package by running:
 ```
 npm install --save-dev electron
+```
+Create then the `main.js` file with this content:
+```javascript
+const { app, BrowserWindow } = require('electron')
+
+function createWindow () {
+  win = new BrowserWindow({ width: 800, height: 600 })
+  win.loadFile('index.html')
+}
+
+app.on('ready', createWindow)
+```
+And the `index.html` file with this content:
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Hello World!</title>
+  </head>
+  <body>
+    <h1>Hello World!</h1>
+  </body>
+</html>
 ```
