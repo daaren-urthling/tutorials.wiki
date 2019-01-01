@@ -53,3 +53,9 @@ And the `index.html` file with this content:
   </body>
 </html>
 ```
+## First run of the app
+Once you've created your initial `main.js`, `index.html`, and `package.json` files, you can try your app by running:
+```
+npm start
+```
+from your application's directory. 
