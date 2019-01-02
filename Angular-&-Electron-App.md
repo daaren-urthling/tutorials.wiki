@@ -18,39 +18,45 @@ Open a terminal window and initialize the project as a Node.js application by ru
 ```
 npm init
 ```
-As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end: we configure then the Typerscript compiler for the application:
+As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end: we will install and then configure the Typerscript compiler for the application.
+
+Install the Typescript language and the Electron package by running:
+```
+npm install --save-dev electron typescript
+```
+Create the configuration file for Typescript:
 ```
 tsc --init
 ```
-This will create a predefined `tsconfig.json` file, that we will edit and change in this way:
+This will create a predefined `tsconfig.json` file, that we will edit and change in this way, by commenting/uncommenting existing lines:
 ```node.js
-
-```
-Edit the `package.json` file and change the following lines:
-```node.js
-{
 ...
-  "main": "main.js",
-  "scripts": {
-     "start": "electron ."
-   }
+"sourceMap": true,
 ...
-}
+"outDir": "dist"
+...
+// "strict": true
+...
+"noImplicitAny": true, 
+...
+"baseUrl": ".",
+...
 ```
-Install then the Electron package by running:
-```
-npm install --save-dev electron
-```
-Create then the `main.js` file with this content:
-```javascript
-const { app, BrowserWindow } = require('electron')
+Create then the `src\main.ts` file with this content:
+```typescript
+import { app, BrowserWindow } from "electron";
+import * as path from "path";
 
-function createWindow () {
-  win = new BrowserWindow({ width: 800, height: 600 })
-  win.loadFile('index.html')
-}
+let mainWindow: Electron.BrowserWindow;
 
-app.on('ready', createWindow)
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    height: 600,
+    width: 800,
+  });
+  mainWindow.loadFile(path.join(__dirname, "../index.html"));
+}
+app.on("ready", createWindow);
 ```
 And the `index.html` file with this content:
 ```html
@@ -65,9 +71,22 @@ And the `index.html` file with this content:
   </body>
 </html>
 ```
+Finally, edit the `package.json` file and change the following lines:
+```node.js
+{
+...
+  "main": "main.js",
+  "scripts": {
+     "start": "tsc && electron ./dist/main.js"
+   }
+...
+}
+```
 ## First run of the app
-Once you've created your initial `main.js`, `index.html`, and `package.json` files, you can try your app by running:
+Once you've created your initial `main.ts`, `index.html`, `tsconfig.json` and `package.json` files, you can try your app by running:
 ```
 npm start
 ```
-from your application's directory. 
+from your application's directory.
+
+This will first compile, using Typescript, your `main.ts` file into a `main.js` file in the `dist` folder. The Electron runtime will be then started, and it will open the `index.html` file in its embedded browser (an instance of the `BrowserWindow` object).
