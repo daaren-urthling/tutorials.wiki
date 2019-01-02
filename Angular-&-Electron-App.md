@@ -1,4 +1,4 @@
-This tutorial show how to build an Electron desktop application using Angular.
+This tutorial show how to build an Electron desktop application using Angular. We will use the Typescript language not only in Angular components, but also in the Electron part, which is normally written in Javascript.
 
 Everything is done with Visual Studio Code from the command line, using the Angular CLI.
 
@@ -10,9 +10,21 @@ Everything is done with Visual Studio Code from the command line, using the Angu
 ## Create the Electron app
 _Note: for a full introduction about creating Electron apps, see [Electron - Quick Start](https://electronjs.org/docs/tutorial/quick-start)_ 
 
-Create a folder for your application, i.e. `ng-electron` and initialize it as a Node.js application by running:
+Create a folder for your application, i.e. `ng-electron` and open it as a VS Code folder:
+```
+code ng-electron
+```
+Open a terminal window and initialize the project as a Node.js application by running:
 ```
 npm init
+```
+As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end: we configure then the Typerscript compiler for the application:
+```
+tsc --init
+```
+This will create a predefined `tsconfig.json` file, that we will edit and change in this way:
+```node.js
+
 ```
 Edit the `package.json` file and change the following lines:
 ```node.js
