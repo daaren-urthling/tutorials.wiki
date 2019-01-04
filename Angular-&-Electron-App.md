@@ -47,6 +47,16 @@ function createWindow() {
 }
 app.on("ready", createWindow);
 ```
+Adjust the `angular-cli.json` file to change the output directory for the Angular build:
+```node.js
+...
+"architect": {
+    "build": {
+...
+        "options": {
+            "outputPath": "dist",
+...
+```
 Finally, edit the `package.json` file and change the following lines:
 ```node.js
 {
@@ -65,5 +75,5 @@ npm start
 ```
 from your application's directory.
 
-This will first compile, using Typescript, your `main.ts` file into a `main.js` file in the `dist` folder. The Electron runtime will be then started, and it will open the `index.html` file in its embedded browser (an instance of the `BrowserWindow` object).
+This will first build the Angular app, then, using Typescript, your `app.ts` file into an `app.js` file in the `dist` folder. The Electron runtime will be then started, and it will open the `index.html` file in its embedded browser (an instance of the `BrowserWindow` object).
 
