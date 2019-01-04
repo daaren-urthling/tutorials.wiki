@@ -63,7 +63,7 @@ Finally, edit the `package.json` file and change the following lines:
 ...
   "main": "dist/app.js",
   "scripts": {
-     "start": "ng build --base-href ./ && tsc src/app.ts --outdir dist --sourcemap && electron ."
+     "start": "ng build --base-href ./ && tsc src/app.ts --outdir dist --sourcemap --typeRoots nodemodules/@types --moduleResolution node && electron ."
    }
 ...
 }
