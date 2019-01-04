@@ -26,7 +26,7 @@ Open a VS Code terminal window and install the Electron package by running:
 npm install --save-dev electron
 ```
 As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end.
-Create then the `src\main.ts` file with this content:
+Create then the `src\app.ts` file with this content:
 ```typescript
 import { app, BrowserWindow } from "electron";
 import * as path from "path";
@@ -38,22 +38,9 @@ function createWindow() {
     height: 600,
     width: 800,
   });
-  mainWindow.loadFile(path.join(__dirname, "../index.html"));
+  mainWindow.loadFile(path.join(__dirname, "index.html"));
 }
 app.on("ready", createWindow);
-```
-And the `index.html` file with this content:
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>Hello World!</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-  </body>
-</html>
 ```
 Finally, edit the `package.json` file and change the following lines:
 ```node.js
