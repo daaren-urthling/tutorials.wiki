@@ -51,10 +51,10 @@ Adjust the `angular-cli.json` file to change the output directory for the Angula
 ```node.js
 ...
 "architect": {
-    "build": {
+  "build": {
 ...
-        "options": {
-            "outputPath": "dist",
+     "options": {
+        "outputPath": "dist",
 ...
 ```
 Finally, edit the `package.json` file and change the following lines:
