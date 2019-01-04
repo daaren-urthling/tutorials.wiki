@@ -30,15 +30,20 @@ Create then the `src\app.ts` file with this content:
 ```typescript
 import { app, BrowserWindow } from "electron";
 import * as path from "path";
+import * as url from "url";
 
 let mainWindow: Electron.BrowserWindow;
 
 function createWindow() {
-  mainWindow = new BrowserWindow({
-    height: 600,
-    width: 800,
-  });
-  mainWindow.loadFile(path.join(__dirname, "index.html"));
+    mainWindow = new BrowserWindow({
+        height: 600,
+        width: 800,
+    });
+    mainWindow.loadURL(url.format({
+        pathname: path.join(__dirname, "index.html"),
+        protocol: 'file:',
+        slashes: true
+    }));
 }
 app.on("ready", createWindow);
 ```
@@ -46,15 +51,15 @@ Finally, edit the `package.json` file and change the following lines:
 ```node.js
 {
 ...
-  "main": "main.js",
+  "main": "dist/app.js",
   "scripts": {
-     "start": "tsc && electron ./dist/main.js"
+     "start": "ng build --base-href ./ && tsc src/app.ts --outdir dist --sourcemap && electron ."
    }
 ...
 }
 ```
 ## First run of the app
-Once you've created your initial `main.ts`, `index.html`, `tsconfig.json` and `package.json` files, you can try your app by running:
+You can try your app by running:
 ```
 npm start
 ```
