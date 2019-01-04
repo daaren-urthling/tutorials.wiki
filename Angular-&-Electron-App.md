@@ -7,41 +7,25 @@ Everything is done with Visual Studio Code from the command line, using the Angu
 * Node.js
 * Angular
 
-## Create the Electron app
-_Note: for a full introduction about creating Electron apps, see [Electron - Quick Start](https://electronjs.org/docs/tutorial/quick-start)_ 
+## Create the Angular App
 
-Create a folder for your application, i.e. `ng-electron` and open it as a VS Code folder:
+From a command-line window, scaffold a new Angular application using the Angular CLI:
+```
+ng new ng-electron
+```
+Open it as a VS Code folder:
 ```
 code ng-electron
 ```
-Open a terminal window and initialize the project as a Node.js application by running:
-```
-npm init
-```
-As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end: we will install and then configure the Typerscript compiler for the application.
 
-Install the Typescript language and the Electron package by running:
+## Create the Electron app
+_Note: for a full introduction about creating Electron apps, see [Electron - Quick Start](https://electronjs.org/docs/tutorial/quick-start)_ 
+
+Open a VS Code terminal window and install the Electron package by running:
 ```
-npm install --save-dev electron typescript
+npm install --save-dev electron
 ```
-Create the configuration file for Typescript:
-```
-tsc --init
-```
-This will create a predefined `tsconfig.json` file, that we will edit and change in this way, by commenting/uncommenting existing lines:
-```node.js
-...
-"sourceMap": true,
-...
-"outDir": "dist"
-...
-// "strict": true
-...
-"noImplicitAny": true, 
-...
-"baseUrl": ".",
-...
-```
+As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end.
 Create then the `src\main.ts` file with this content:
 ```typescript
 import { app, BrowserWindow } from "electron";
@@ -90,3 +74,4 @@ npm start
 from your application's directory.
 
 This will first compile, using Typescript, your `main.ts` file into a `main.js` file in the `dist` folder. The Electron runtime will be then started, and it will open the `index.html` file in its embedded browser (an instance of the `BrowserWindow` object).
+
