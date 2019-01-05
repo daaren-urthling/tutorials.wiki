@@ -77,3 +77,8 @@ from your application's directory.
 
 This will first build the Angular app, then, using Typescript, will compile your `app.ts` file into an `app.js` file in the `dist` folder. The Electron runtime will be then started, and it will open the `index.html` file in its embedded browser (an instance of the `BrowserWindow` object).
 
+## Installing further tools
+To better interact with Electron from Angular, install `ngx-electron` module:
+```
+npm i ngx-electron --save
+```
