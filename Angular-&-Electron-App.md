@@ -26,7 +26,7 @@ Open a VS Code terminal window and install the Electron package by running:
 npm install --save-dev electron
 ```
 As we will develop our Angular app in Typescript, we want to do the same for the Electron back-end.
-Create then the `src\app.ts` file with this content:
+Create then the `src\electron-main.ts` file with this content:
 ```typescript
 import { app, BrowserWindow } from "electron";
 import * as path from "path";
@@ -47,23 +47,32 @@ function createWindow() {
 }
 app.on("ready", createWindow);
 ```
-Adjust the `angular-cli.json` file to change the output directory for the Angular build:
-```node.js
-...
-"architect": {
-  "build": {
-...
-     "options": {
-        "outputPath": "dist",
-...
+_Note: the name is chosen to not conflict with the `main.ts` file of the Angular app_
+
+Create a file named `tsconfig.electron.json` with the following content:
+```json
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "module": "commonJS"
+  },
+  "files" : [
+    "src/electron-main.ts"
+  ]
+}
 ```
+This will be used to compile all the Typescript sources we will use in the Electron part of the application.  
+Bascically we are using the same settings used by Angular, with some minor differences.  
+As soon as we will need to add mor `.ts` files for our Electron part, we will list there in the `files` section.
+
 Finally, edit the `package.json` file and change the following lines:
-```node.js
+```json
 {
 ...
-  "main": "dist/app.js",
+  "main": "dist/electron-main.js",
   "scripts": {
-     "start": "ng build --base-href ./ && tsc src/app.ts --outdir dist --sourcemap --typeRoots nodemodules/@types --moduleResolution node && electron ."
+     "start": "ng build --base-href ./ && tsc -p tsconfig.electron.json && electron ."
    }
 ...
 }
