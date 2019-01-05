@@ -160,7 +160,7 @@ export class AppComponent {
 We need to explicitly handle the change detection here, as the events coming from the Electron main process are not handled automatically by Angular as other events (i.e., user interacting with the page).  
 If we don't do this way, the changes of the data model would not reflect on the UI.
 
-We can test now our app. Pressing the "Action" button should display a "DOing ..." message followed by a "... done" after 3 seconds.
+We can test now our app. Pressing the "Action" button should display a "Doing ..." message followed by a "... done" after 3 seconds.
 ## Debugging our application
 Going on, it will be useful to debug our code as soon as we will add some application logic.
 
