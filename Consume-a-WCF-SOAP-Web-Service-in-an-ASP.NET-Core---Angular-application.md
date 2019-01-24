@@ -31,14 +31,13 @@ namespace M4LoginManager
 ```
 consume the service within the controllers, in this way:
 ```C#
-        [HttpGet("isAlive")]
-        public async Task<bool> IsAlive()
-        {
-            using (M4LoginManager.MicroareaLoginManagerSoapClient m4Login = new M4LoginManager.MicroareaLoginManagerSoapClient(M4LoginManager.MicroareaLoginManagerSoapClient.EndpointConfiguration.MicroareaLoginManagerSoap))
-            {
-                var data = await m4Login.IsAliveAsync();
-                return data;
-            }
-        }
-
+[HttpGet("isAlive")]
+public async Task<bool> IsAlive()
+{
+    using (M4LoginManager.MicroareaLoginManagerSoapClient m4Login = new M4LoginManager.MicroareaLoginManagerSoapClient(M4LoginManager.MicroareaLoginManagerSoapClient.EndpointConfiguration.MicroareaLoginManagerSoap))
+    {
+        var data = await m4Login.IsAliveAsync();
+        return data;
+    }
+}
 ```
