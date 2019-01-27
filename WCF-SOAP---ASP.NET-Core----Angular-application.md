@@ -1,3 +1,5 @@
+# How to consume a WCF SOAP Web Service in an ASP.NET Core Angular application
+
 Add to the project the references to the following `nuget` packages:
 ```
 dotnet add package System.ServiceModel.Duplex --version 4.5.*
