@@ -90,3 +90,26 @@ Press `Ctrl+Shift+B`, VS Code offers to create a default configuration file; cho
 }
 ```
 Now hitting `Ctrl+Shift+B` will launch the .NET Core project build (providing that the `.csproj` name matches those of the project folder, that is the usual case).
+### Debugging
+Hitting `F5` starts the debugger. Again VS Code allows debugging with a number of tools, and it has a default configuration for .NET Core Services. We need a configuration which runs just the service, without opening any web page; to configure it, add this at the end of the proposed `launch.json` file:
+```json
+{
+    "name": "Server only",
+    "type": "coreclr",
+    "request": "launch",
+    "preLaunchTask": "build",
+    // If you have changed target frameworks, make sure to update the program path.
+    "program": "${workspaceFolder}/bin/Debug/netcoreapp2.1/${workspaceFolderBasename}.dll",
+    "args": [],
+    "cwd": "${workspaceFolder}",
+    "stopAtEntry": false,
+    "internalConsoleOptions": "openOnSessionStart",
+    "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+    },
+    "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+    }
+}
+```
+In the Debug page of VS Code it will be possible to choose which launch confiruration to use when hitting `F5`, "Server only" will appear in the list. 
