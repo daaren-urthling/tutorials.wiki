@@ -63,6 +63,24 @@ public async Task<bool> IsAlive()
     }
 }
 ```
+We do not need to support, at the beginning, `HHTPS`, so edit `Startup.cs` file and remove the following line in the `Configure` method:
+```c#
+...
+app.UseHttpsRedirection();
+...
+```
+Edit then the `Properties\LaunchSettings.json` file, locate the section named after your project (i.e. `MyWCFApp`) and change it in this way:
+```json
+"MyWCFApp": {
+  "commandName": "Project",
+  "launchBrowser": true,
+  "launchUrl": "/",
+  "applicationUrl": "http://localhost:5000",
+  "environmentVariables": {
+    "ASPNETCORE_ENVIRONMENT": "Development"
+  }
+}
+```
 ## Improving the development cycle
 VS Code offers a series of functionalities to speed up the development activities.
 ### Build
