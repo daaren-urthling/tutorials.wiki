@@ -63,3 +63,30 @@ public async Task<bool> IsAlive()
     }
 }
 ```
+## Improving the development cycle
+VS Code offers a series of functionalities to speed up the development activities.
+### Build
+`Ctrl+Shift+B` trigger the Build task. It can be freely configured to use any tool, and we will do it for the .NET Core compilation.  
+Press `Ctrl+Shift+B`, VS Code offers to create a default configuration file; choose those for .NET Core and replace the proposed contents with this one:
+```json
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/${workspaceFolderBasename}.csproj"
+            ],
+            "problemMatcher": "$msCompile",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
+```
+Now hitting `Ctrl+Shift+B` will launch the .NET Core project build (providing that the `.csproj` name matches those of the project folder, that is the usual case).
