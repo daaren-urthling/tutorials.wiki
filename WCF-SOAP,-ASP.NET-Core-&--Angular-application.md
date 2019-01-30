@@ -29,7 +29,7 @@ dotnet add package System.ServiceModel.Security --version 4.5.*
 ```
 and then run `dotnet restore` to install them.
 
-Add the `dotnet-svcutil` as a developemnt tool for the project; edit the `.csproj` file adding the following block:
+Add the `dotnet-svcutil` as a development tool for the project; edit the `.csproj` file adding the following block:
 ```
   <ItemGroup>
     <DotNetCliToolReference Include="dotnet-svcutil" Version="1.0.*" />
