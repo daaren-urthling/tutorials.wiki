@@ -1,4 +1,24 @@
 # How to consume a WCF SOAP Web Service in an ASP.NET Core Angular application
+This tutorial shows how to build an ASP.NET Core web app with an Angular front-end which consumes WCF SOAP Web Services in the back-end, exposing them as REST WS to its front-end.   
+
+Everything is done with Visual Studio Code and from the command line, using the Angular and the .NET Core CLI.
+## Prerequisites
+* Visual Studio Code
+* Node.js
+* .NET Core
+* Angular
+* ["C# for Visual Studio Code"](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp) plugin (optional)
+
+## Create a ASP.NET Core service
+In VS Code installs the ["C# for Visual Studio Code"](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp) plugin.
+
+To create an ASP.NET Core service which consumes the WCF SOAP Web services:
+
+### Create the project
+
+`dotnet new webapi -o MyWCFApp`
+
+open the folder with VS Code: `code MyWCFApp`.
 
 Add to the project the references to the following `nuget` packages:
 ```
