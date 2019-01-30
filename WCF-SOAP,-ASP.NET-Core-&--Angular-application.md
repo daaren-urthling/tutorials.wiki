@@ -81,6 +81,15 @@ Edit then the `Properties\LaunchSettings.json` file, locate the section named af
   }
 }
 ```
+We can test our service: first build and run it, opening a VS Code Terminal window and launching:
+```
+dotnet run
+```
+Then, open a browser and navigate to:
+```
+http://localhost:5000/api/values/isalive
+```
+We should get the answer from the invoked method of our service.
 ## Improving the development cycle
 VS Code offers a series of functionalities to speed up the development activities.
 ### Build
