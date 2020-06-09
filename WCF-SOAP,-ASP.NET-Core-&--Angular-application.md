@@ -29,14 +29,10 @@ dotnet add package System.ServiceModel.Security --version 4.5.*
 ```
 and then run `dotnet restore` to install them.
 
-Add the `dotnet-svcutil` as a development tool for the project; edit the `.csproj` file adding the following block:
+Install the dotnet-svcutil NuGet package as a CLI tool:
 ```
-  <ItemGroup>
-    <DotNetCliToolReference Include="dotnet-svcutil" Version="1.0.*" />
-  </ItemGroup>
+  dotnet tool install --global dotnet-svcutil
 ```
-and then run `dotnet restore` to install it.
-
 Create a folder named `ConnectedServices`.  
 Open a command prompt and create the wrapper for the service using the `dotnet-svcutil` tool:
 ```
