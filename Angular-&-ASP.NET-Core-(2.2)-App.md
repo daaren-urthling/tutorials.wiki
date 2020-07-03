@@ -5,7 +5,7 @@ Everything is done with Visual Studio Code and from the command line, using the 
 ## Prerequisites
 * Visual Studio Code
 * Node.js
-* .NET Core
+* .NET Core (2.2)
 * Angular
 * ["C# for Visual Studio Code"](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp) plugin (optional)
 
