@@ -1,4 +1,5 @@
 This tutorial show how to build a web application using ASP.NET Core and Angular.
+**_NOTE: this tutorial refers to ASP.NET Core release 2.2 and Angular 6.x. Check out other tutorials for newer versions of the platforms._**
 
 Everything is done with Visual Studio Code and from the command line, using the Angular and the .NET Core CLI.
 
